@@ -18,13 +18,15 @@ Abfahrt in Prozent unter der **zeitabhängigen DP desselben Ankunftsprozesses** 
 
 Die Basisaufgabe: C = 20 Plätze, Preise 1000 / 600 / 300, erwartete Nachfrage 6 / 9 / 15, 43 Perioden. Dasselbe EMSR-b-Niveaupaar (5 / 16) verliert bei
 gleichmäßig gemischter Folge **12,2 %** in der Theft-Lesart und **5,7 %** als Buchungsgrenzen; je Periode neu gerechnet sind es **2,1 %**. Das ist keine Rangfolge
-der Lesarten: Mit dem je Lesart für diese Aufgabe bestgewählten Paar liegt dort die Theft-Lesart vorn (4,5 gegen 5,4 %), und bei billig zuerst liegen alle Regeln mit Schutz bei 0,04 %.
+der Lesarten: Mit dem je Lesart für diese Aufgabe bestgewählten Paar liegt dort die Theft-Lesart vorn (4,5 gegen 5,4 %), und bei billig zuerst liegen alle Regeln mit Schutz bei 0,04 %. Diese 0,04 % kommen daher, dass bei 43 Perioden zwei Blockgrenzen mitten in einer
+Periode liegen und sich dort zwei Klassen die Periode teilen; mit 50 oder 60 Perioden, bei denen beide Grenzen auf Periodengrenzen fallen, sind es 0,00 %.
 
 ## Modell
 
 * C Plätze, drei Klassen mit Preisen p₁ ≥ p₂ ≥ p₃, T Perioden, je Periode höchstens eine Anfrage; Klasse j mit Wahrscheinlichkeit λ_j(t), unabhängig über die
   Perioden. Keine Stornos, keine Gruppen, kein Netz, kein Ausweichen auf eine andere Klasse.
-* **Mischung** (Regler 0 bis 1): 0 = jede Klasse bucht in einem eigenen Block (billig zuerst oder teuer zuerst), 1 = die Wahrscheinlichkeit jeder Klasse ist in allen Perioden dieselbe
+* **Mischung** (Regler 0 bis 1): 0 = jede Klasse bucht in einem eigenen Block (billig zuerst oder teuer zuerst; fällt eine Blockgrenze mitten in eine
+  Periode, teilen sich dort zwei Klassen die Periode anteilig, in der Basisaufgabe zweimal), 1 = die Wahrscheinlichkeit jeder Klasse ist in allen Perioden dieselbe
   (höchstens eine Anfrage je Periode); dazwischen linear gemischt. Die erwartete Nachfrage je Klasse bleibt dabei gleich.
 * In der App ist T = ⌈max(erwartete Nachfrage, 1,5 · C) / 0,7⌉, die Nachfrage teilt sich im Verhältnis 20 : 30 : 50 auf die Klassen 1 : 2 : 3.
 * **Prognosefehler:** Alle Regeln rechnen mit λ mal (1 + Fehler); bewertet wird auf der Wahrheit. In Experiment 2 und 5 der App wirkt der Fehler der Seitenleiste nicht.
@@ -188,6 +190,8 @@ In zwei der vier gemessenen Fälle (0 → 0,5 und 0,5 → 1) liegt das Neurechne
 
 * Höchstens eine Anfrage je Periode, unabhängig über die Zeit. Das legt die Streuung der Nachfrage fest: Deshalb schützt EMSR-b in der Basisaufgabe bei billig zuerst 6 / 16,
   während mit Poisson-Nachfrage derselben Mittel (wie in schutzniveau-demo) 5 / 16 herauskommt. Anders streuende Nachfrage ist nicht gemessen.
+* EMSR-b rechnet mit unabhängigen Klassen und addiert deren Varianzen. Wo sich im Modell Klassen eine Periode teilen, schließen sich ihre Anfragen aber aus, die
+  Summe der Klassen streut dann weniger als angesetzt. Wie sich Niveaus und Verluste mit der Varianz der Summe ändern, ist nicht gemessen.
 * Prognosefehler nur gemeinsam für alle Klassen; Fehler je Klasse sind nicht gemessen. Falsche Buchungskurve: nur die vier Fälle oben, nur Mediane.
 * Genau drei Klassen; keine Stornos, Gruppen oder Netze; kein Ausweichen auf eine andere Klasse.
 * Neurechnen nur zu gleich weit verteilten Zeitpunkten.
@@ -206,7 +210,7 @@ Drei naheliegende Erwartungen, die die Messung nicht oder nur eingeschränkt st�
 
 ## Tests
 
-`pytest tests/` – 214 Tests:
+`pytest tests/` – 215 Tests:
 
 * **Orakel gegen die Definition** (`test_oracle_annahme.py`): beide Lesarten, alle Niveaupaare und das Neurechnen durch Aufzählung aller Anfragefolgen mit
   Zählen der Buchungen je Klasse (nicht über den Zustandsraum der Rechnung); DP gegen alle deterministischen Regeln einer Winzinstanz und gegen eine Stufen-DP
@@ -251,12 +255,12 @@ Drei naheliegende Erwartungen, die die Messung nicht oder nur eingeschränkt st�
 ## Literatur
 
 G. van Ryzin, K. Talluri (2005), An Introduction to Revenue Management, INFORMS Tutorials in Operations Research (gelesen: Abschnitt 2 und Teile von 3) – DP und
-EMSR-b, Optimalität der DP in diesem Modell, EMSR bei gemischter Folge und häufigem Neurechnen als gut beschrieben (ohne Zahl).
+EMSR-b, Optimalität der DP in diesem Modell; das Tutorial berichtet nach Belobaba, dass EMSR-a und EMSR-b bei gemischter Folge und häufigem Neurechnen gut abschneiden.
 J. McGill, G. van Ryzin (1999), Revenue management: research overview and prospects, Transportation Science 33(2), 233–256 (gelesen: Abschnitte 3 bis 6 und
-Glossar) – die klassischen optimalen statischen Verfahren setzen unter anderem voraus, dass billig zuerst bucht.
-L. W. Robinson (1995), Operations Research 43(2), 252–263 (nur Kurzfassung gelesen) – optimale Schutzniveaus auch für Blöcke in beliebiger Preisreihenfolge.
-T. C. Lee, M. Hersh (1993), Transportation Science 27(3), 252–265 (nur Kurzfassung gelesen) – dynamisches Programm ohne Annahme zur Ankunftsfolge.
-In den für diese Demo gelesenen Quellen steht keine Gütegarantie für EMSR.
+Glossar) – die klassischen optimalen statischen Verfahren setzen unter anderem voraus, dass billig zuerst bucht; nach Robinson (1995) kann EMSR bei allgemeineren
+Nachfrageverteilungen beliebig schlechte Ergebnisse liefern. Eine Gütegarantie für EMSR-b steht in den gelesenen Quellen nicht.
+Zitiert nach diesen beiden Texten: L. W. Robinson (1995), Operations Research 43(2), 252–263 (optimale Schutzniveaus auch dann, wenn die nacheinander buchenden
+Blöcke nicht nach Preis geordnet sind); T. C. Lee, M. Hersh (1993), Transportation Science 27(3), 252–265 (dynamisches Modell ohne feste Ankunftsreihenfolge).
 
 ## Lokal ausführen
 

@@ -130,7 +130,7 @@ with st.sidebar:
     st.header("⚙️ Einstellungen")
     st.markdown("**Reihenfolge der Buchungen**")
     mischung = st.slider("Mischung", *bounds("mischung_slider"), step=C.MISCH_SCHRITT, key="mischung_slider",
-                         help="0: jede Klasse bucht in einem eigenen Block; 1: die Wahrscheinlichkeit jeder Klasse ist in allen Perioden dieselbe (höchstens eine Anfrage je Periode); dazwischen linear gemischt.")
+                         help="0: jede Klasse bucht in einem eigenen Block (fällt eine Blockgrenze mitten in eine Periode, teilen sich dort zwei Klassen die Periode); 1: die Wahrscheinlichkeit jeder Klasse ist in allen Perioden dieselbe (höchstens eine Anfrage je Periode); dazwischen linear gemischt.")
     reihenfolge = st.radio("Reihenfolge der Blöcke", P.REIHENFOLGEN, key="reihenfolge_radio", horizontal=True,
                            help="Wirkt bei Mischung unter 1: welcher Block zuerst bucht.")
     st.markdown("**Abfahrt und Nachfrage**")
@@ -321,6 +321,7 @@ st.markdown(
 |---|---|
 | **Buchungskurve bekannt** (wann welche Klasse bucht) | KURVE_SATZ |
 | **Höchstens eine Anfrage je Periode, unabhängig über die Zeit** | Das legt die Streuung der Nachfrage fest. Deshalb schützt EMSR-b in der Basisaufgabe (20 Plätze, Preise 1000/600/300, Nachfrage 6/9/15) bei „billig zuerst“ 6 / 16, während die Demo schutzniveau-demo mit Poisson-Nachfrage derselben Mittel 5 / 16 rechnet. Stärker oder schwächer streuende Nachfrage ist hier nicht gemessen. |
+| **EMSR-b nimmt unabhängige Klassen an** | Es addiert deren Varianzen. Wo sich im Modell Klassen eine Periode teilen, schließen sich ihre Anfragen aber aus, die Summe streut dann weniger als angesetzt. Wie sich die Niveaus damit ändern, ist nicht gemessen. |
 | **Prognosefehler nur gemeinsam** | Experiment 4 skaliert alle Wahrscheinlichkeiten mit demselben Faktor. Fehler, die je Klasse verschieden sind, sind nicht gemessen. |
 | **Drei Klassen, einzelne Plätze, keine Stornos, keine Gruppen, kein Netz** | Nicht gemessen. Im Modell weicht auch niemand auf eine andere (etwa teurere) Klasse aus, wenn seine geschlossen ist. |
 | **Neurechnen zu gleich verteilten Zeitpunkten** | Andere Zeitpunkte sind nicht gemessen. |
@@ -364,14 +365,16 @@ with st.expander("📐 Mathematische Formulierung"):
     st.latex(r"\text{Verlust} = 100 \cdot \frac{V_1(C) - R}{V_1(C)}")
     st.markdown(
         """
-**Was zugesagt ist:** Die DP ist in diesem Modell optimal (van Ryzin und Talluri 2005, Tutorial §2.4; Lee und Hersh 1993, nur Kurzfassung gelesen). Für gemischte
-Ankunftsfolgen ist nach den gelesenen Quellen keine Optimalität fester Schutzniveaus bekannt (McGill und van Ryzin 1999). Für Blöcke in fester Reihenfolge
-dagegen schon: bei „billig bucht zuerst“ und nach Robinson (1995, nur Kurzfassung gelesen) bei beliebiger Preisreihenfolge. In den für diese Demo gelesenen Quellen steht
-keine Gütegarantie für EMSR; das Tutorial nennt EMSR bei gemischter Folge und häufigem Neurechnen gut, ohne Zahl.
+**Was zugesagt ist:** Die DP ist in diesem Modell optimal (van Ryzin und Talluri 2005, Tutorial §2.4; nach dessen Anmerkungen zuerst von Lee und Hersh 1993 untersucht).
+Ihre Regel darf sich mit der Zeit ändern. Feste Schutzniveaus sind nach den gelesenen Quellen optimal, wenn die Klassen nacheinander in getrennten Blöcken buchen:
+billig zuerst (Tutorial §2.3) und nach Robinson (1995) auch in anderer Reihenfolge (Tutorial §2.3, Fußnote 6). Für gemischt buchende Klassen nennen die gelesenen
+Quellen keine solche Zusage. McGill und van Ryzin (1999) berichten nach Robinson (1995), dass EMSR bei allgemeineren Nachfrageverteilungen beliebig schlechte
+Ergebnisse liefern kann; eine Gütegarantie für EMSR-b steht in den gelesenen Quellen nicht. Das Tutorial berichtet nach Belobaba, dass EMSR-a und EMSR-b bei
+gemischter Folge und häufigem Neurechnen gut abschneiden.
 
 **Quellen:** G. van Ryzin, K. Talluri (2005), An Introduction to Revenue Management, INFORMS Tutorials in Operations Research. J. McGill, G. van Ryzin (1999),
-Revenue management: research overview and prospects, Transportation Science 33(2), 233–256. Lee und Hersh (1993), Transportation Science 27(3), 252–265
-(nur Kurzfassung gelesen). L. W. Robinson (1995), Operations Research 43(2), 252–263 (nur Kurzfassung gelesen).
+Revenue management: research overview and prospects, Transportation Science 33(2), 233–256. Zitiert nach diesen beiden: T. C. Lee, M. Hersh (1993),
+Transportation Science 27(3), 252–265; L. W. Robinson (1995), Operations Research 43(2), 252–263.
         """
     )
 

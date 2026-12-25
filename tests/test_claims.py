@@ -343,3 +343,16 @@ def test_raster_auswahl_ohne_filter_zaehlt_wie_die_tabelle():
 
 def test_band_regel():
     assert E.band(9.29, 8.88) == "8,9 bis 9,3" and E.band(11.18, 10.92) == "11,2"
+
+
+def test_billig_zuerst_der_restverlust_kommt_aus_geteilten_perioden():
+    a = B
+    p = a.profil(0.0)
+    assert [t for t in range(a.T) if (p[t] > 1e-12).sum() > 1] == [21, 34]          # zwei Perioden, in denen zwei Klassen anfragen können
+    assert round(V.bewerte(a.preise, p, p, a.C).verlust(V.bewerte(a.preise, p, p, a.C).emsr_theft), 2) == 0.04
+    for T in (50, 60):                                                               # beide Blockgrenzen auf Periodengrenzen
+        q = W.Aufgabe(a.preise, a.nachfrage, a.C, T).profil(0.0)
+        assert all((q[t] > 1e-12).sum() <= 1 for t in range(T))
+        w = V.bewerte(a.preise, q, q, a.C)
+        for wert in (w.emsr_theft, w.emsr_grenze, w.abg_theft, w.abg_grenze, w.neu_theft, w.neu_grenze):
+            assert abs(w.verlust(wert)) < 0.005, (T, w.verlust(wert))

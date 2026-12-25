@@ -47,7 +47,7 @@ PRESET_HELP = {
     "Gleichmäßig": "In jeder Periode kann jede der drei Klassen anfragen, mit zeitlich gleichbleibender Wahrscheinlichkeit (20 Plätze, Preise 1000/600/300, "
                    "Nachfrage 6/9/15). Dasselbe EMSR-b-Niveaupaar verliert in beiden Lesarten verschieden viel.",
     "Halb gemischt": "Halb Blöcke, halb gleichmäßig: der Unterschied der Lesarten ist kleiner als bei voller Mischung.",
-    "Billig zuerst": "Die Klassen buchen in Blöcken, billig vor teuer (der Fall der Demo schutzniveau-demo). Beide Lesarten entscheiden gleich: kein Effekt.",
+    "Billig zuerst": "Die Klassen buchen in Blöcken, billig vor teuer (der Fall der Demo schutzniveau-demo). Beide Lesarten entscheiden gleich: kein Effekt. Der kleine Rest an Verlust kommt aus den zwei Perioden, in denen sich an einer Blockgrenze zwei Klassen die Periode teilen.",
     "Wenig Last, gleichmäßig": "Erwartete Nachfrage nur 112,5 % der Plätze: Hier verlieren beide Lesarten mehr als gar kein Schutz.",
     "Teuer zuerst": "Blöcke teuer vor billig: Alles annehmen ist optimal; die berechneten EMSR-b-Niveaus verlieren hier in beiden Lesarten Erlös.",
     "Prognose 20 % zu niedrig": "Alle Regeln rechnen mit 20 % zu niedrigen Ankunftswahrscheinlichkeiten; bewertet wird auf der Wahrheit.",
