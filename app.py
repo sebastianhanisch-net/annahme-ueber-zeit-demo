@@ -93,6 +93,17 @@ Weiter unten: fünf Experimente mit Verdikt, **🚧 Wo die Annahmen enden** und 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/buchungen-durcheinander-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Wer begrenzte Plätze zu mehreren Preisen verkauft, hält oft einige für Kunden frei, die mehr zahlen. Buchen diese aber nicht erst am Ende, sondern zwischendurch, stellt sich eine Frage: Zählt man die **freien Plätze**, oder zählt man, wie viele **billige Buchungen** man schon angenommen hat? Beides benutzt dieselbe Zahl freigehaltener Plätze und kann verschieden entscheiden. Die Demo vergleicht beide Regeln mit einer genauen Rechnung, mit dem jeweils besten festen Wert und mit regelmäßigem Neurechnen, auch bei falscher Vorhersage. Keine der beiden Regeln ist in allen Fällen besser. Es ist ein vereinfachtes Modell mit erfundenen Zahlen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/buchungen-durcheinander-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktionieren die zwei Lesarten", expanded=True):
     st.markdown(
         """
@@ -334,6 +345,24 @@ st.markdown("---")
 # --- Mathematik --------------------------------------------------------------------------------------------------------------------------------
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/buchungen-durcheinander-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind eine begrenzte Zahl von Plätzen, drei Preisklassen und je Periode die Wahrscheinlichkeit, mit der eine Anfrage jeder Klasse kommt; gesucht ist eine Annahmeregel mit hohem erwarteten Erlös.
+
+| Symbol | Bedeutung |
+|---|---|
+| $C$ | Zahl der Plätze |
+| $p_j$, $\lambda_j(t)$ | Preis der Klasse j (Klasse 1 ist die teuerste) und Wahrscheinlichkeit einer Anfrage in Periode t |
+| $x$ | freie Plätze |
+| $y_1 \le y_2$ | Schutzniveaus |
+| $V_t(x)$ | erwarteter Erlös der besten Regel ab Periode t bei x freien Plätzen |
+| $\Delta V_{t+1}(x)$ | Wert des x-ten Platzes in der Folgeperiode |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/buchungen-durcheinander-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** C Plätze; drei Klassen mit Preisen $p_1 \ge p_2 \ge p_3$; T Perioden; in Periode $t$ kommt mit Wahrscheinlichkeit $\lambda_j(t)$ eine Anfrage der Klasse $j$
